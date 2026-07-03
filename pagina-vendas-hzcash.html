@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HZCASH 1.0 — Do Zero à Primeira Venda</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0E12;
+    --bg2: #13151C;
+    --bg3: #1A1D27;
+    --surface: #1F2230;
+    --surface2: #262A3A;
+    --border: rgba(255,255,255,0.08);
+    --border-s: rgba(255,255,255,0.14);
+    --teal: #00C9A0;
+    --teal-dim: rgba(0,201,160,0.12);
+    --teal-glow: rgba(0,201,160,0.06);
+    --red: #FF5C5C;
+    --red-dim: rgba(255,92,92,0.10);
+    --gold: #F5C842;
+    --gold-dim: rgba(245,200,66,0.10);
+    --text: #F0F0F5;
+    --text2: #9498B0;
+    --text3: #5E6180;
+    --display: 'Sora', sans-serif;
+    --body: 'Inter', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,14,18,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-weight: 800; font-size: 18px;
+    color: var(--teal);
+    letter-spacing: -.02em;
+  }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a {
+    color: var(--text2); text-decoration: none; font-size: 13px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--teal); color: #0D0E12;
+    font-size: 13px; font-weight: 600;
+    padding: 8px 18px; border-radius: 6px;
+    text-decoration: none; transition: opacity .2s;
+  }
+  .nav-cta:hover { opacity: .88; }
+
+  /* ── LAYOUT ── */
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .wrap-sm { max-width: 620px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 24px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse at center, rgba(0,201,160,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-dim); border: 1px solid rgba(0,201,160,0.2);
+    color: var(--teal); font-size: 12px; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800; line-height: 1.12;
+    letter-spacing: -.03em;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  h1 em { font-style: normal; color: var(--teal); }
+  .hero-sub {
+    font-size: 18px; color: var(--text2); line-height: 1.65;
+    max-width: 520px; margin: 0 auto 36px;
+  }
+  .hero-bullets {
+    display: flex; flex-direction: column; gap: 10px;
+    max-width: 440px; margin: 0 auto 40px;
+    text-align: left;
+  }
+  .hero-bullets li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 15px; color: var(--text2); list-style: none;
+  }
+  .hero-bullets li::before {
+    content: '✓';
+    color: var(--teal); font-weight: 700; font-size: 14px;
+    margin-top: 2px; flex-shrink: 0;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--teal); color: #0B0D11;
+    font-family: var(--body); font-weight: 700; font-size: 16px;
+    padding: 16px 36px; border-radius: var(--radius-sm);
+    text-decoration: none; transition: opacity .2s, transform .15s;
+  }
+  .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+  .hero-note { margin-top: 14px; font-size: 13px; color: var(--text3); }
+
+  /* ── MÉTODO VISUAL ── */
+  .method-strip {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; margin: 56px 0 0;
+  }
+  .method-step {
+    padding: 10px 20px; text-align: center;
+    border: 1px solid var(--border-s);
+    background: var(--surface);
+    border-radius: 8px;
+  }
+  .method-step .ms-label { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--text3); }
+  .method-step .ms-word { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--teal); }
+  .method-arrow { color: var(--text3); font-size: 18px; padding: 0 8px; }
+
+  /* ── SOCIAL PROOF BAR ── */
+  .proof-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    padding: 28px 24px;
+  }
+  .proof-bar .inner {
+    max-width: 760px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    gap: 48px; flex-wrap: wrap;
+  }
+  .proof-stat { text-align: center; }
+  .proof-stat .num {
+    font-family: var(--display); font-weight: 800; font-size: 30px;
+    color: var(--text); letter-spacing: -.02em;
+  }
+  .proof-stat .lbl { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 72px 0; }
+  section + section { border-top: 1px solid var(--border); }
+
+  .sec-tag {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .07em; color: var(--teal); margin-bottom: 12px;
+  }
+  h2 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(26px, 3.5vw, 38px);
+    line-height: 1.18; letter-spacing: -.025em;
+    color: var(--text); margin-bottom: 16px;
+  }
+  h2 em { font-style: normal; color: var(--teal); }
+  .lead { font-size: 17px; color: var(--text2); line-height: 1.7; margin-bottom: 32px; }
+
+  /* ── DOR CARDS ── */
+  .dor-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .dor-card {
+    background: var(--red-dim); border: 1px solid rgba(255,92,92,0.15);
+    border-radius: var(--radius); padding: 18px 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .dor-icon { color: var(--red); font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .dor-card p { font-size: 15px; color: var(--text); line-height: 1.6; }
+  .acolhimento {
+    margin-top: 20px; padding: 16px 20px;
+    background: var(--teal-dim); border: 1px solid rgba(0,201,160,0.2);
+    border-radius: var(--radius);
+    font-size: 15px; color: var(--text); line-height: 1.65;
+  }
+  .acolhimento strong { color: var(--teal); }
+
+  /* ── DIAGNOSTICO ── */
+  .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .diag-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .diag-card .diag-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+    font-weight: 600; margin-bottom: 10px;
+  }
+  .diag-card.bad .diag-label { color: var(--red); }
+  .diag-card.good .diag-label { color: var(--teal); }
+  .diag-card p { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+  /* ── MÉTODO CARDS ── */
+  .steps { display: flex; flex-direction: column; gap: 2px; }
+  .step-row {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 24px;
+    transition: border-color .2s;
+  }
+  .step-row:hover { border-color: rgba(0,201,160,0.3); }
+  .step-n {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--teal-dim); border: 1px solid rgba(0,201,160,0.25);
+    color: var(--teal); font-family: var(--display); font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-row h3 {
+    font-family: var(--display); font-weight: 700; font-size: 16px;
+    color: var(--text); margin-bottom: 4px; line-height: 1.3;
+  }
+  .step-row p { font-size: 13px; color: var(--text2); line-height: 1.55; }
+
+  /* ── BONUS ── */
+  .bonus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bonus-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
+    transition: border-color .2s;
+  }
+  .bonus-card:hover { border-color: rgba(0,201,160,0.25); }
+  .bonus-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--teal-dim); display: flex; align-items: center; justify-content: center;
+    font-size: 17px; margin-bottom: 12px;
+  }
+  .bonus-card h3 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .bonus-card p { font-size: 13px; color: var(--text2); line-height: 1.55; }
+  .bonus-badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    background: var(--gold-dim); color: var(--gold);
+    border: 1px solid rgba(245,200,66,0.2);
+    padding: 2px 8px; border-radius: 4px; margin-bottom: 8px;
+  }
+
+  /* ── DEPOIMENTOS ── */
+  .depo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .depo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .depo-stars { color: var(--gold); font-size: 13px; margin-bottom: 10px; }
+  .depo-card blockquote {
+    font-size: 14px; color: var(--text); line-height: 1.65;
+    font-style: italic; margin-bottom: 14px;
+    border-left: 2px solid rgba(0,201,160,0.3); padding-left: 12px;
+  }
+  .depo-author { display: flex; align-items: center; gap: 10px; }
+  .depo-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--teal-dim); border: 1px solid rgba(0,201,160,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--teal); flex-shrink: 0;
+  }
+  .depo-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .depo-role { font-size: 12px; color: var(--text3); }
+
+  /* ── DIFERENCIAIS ── */
+  .dif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dif-item { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--surface); border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  .dif-item.bad .dif-icon { color: var(--red); }
+  .dif-item.good .dif-icon { color: var(--teal); }
+  .dif-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .dif-item p { font-size: 13px; color: var(--text2); line-height: 1.55; }
+
+  /* ── SOBRE ── */
+  .sobre-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px;
+    display: flex; gap: 28px; align-items: flex-start;
+  }
+  .sobre-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--teal-dim); border: 2px solid rgba(0,201,160,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 22px; font-weight: 800;
+    color: var(--teal); flex-shrink: 0;
+  }
+  .sobre-card h3 { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--text); margin-bottom: 4px; }
+  .sobre-card .role { font-size: 13px; color: var(--teal); margin-bottom: 14px; }
+  .sobre-card p { font-size: 15px; color: var(--text2); line-height: 1.7; }
+
+  /* ── FAQ ── */
+  .faq-list { display: flex; flex-direction: column; gap: 2px; }
+  .faq-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 22px;
+  }
+  .faq-item h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .faq-item p { font-size: 14px; color: var(--text2); line-height: 1.65; }
+
+  /* ── OFERTA ── */
+  .oferta-box {
+    background: var(--surface); border: 1px solid rgba(0,201,160,0.3);
+    border-radius: 16px; padding: 40px;
+  }
+  .oferta-box h2 { margin-bottom: 8px; }
+  .oferta-includes { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+  .oferta-row { display: flex; gap: 10px; align-items: flex-start; }
+  .oferta-check { color: var(--teal); font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+  .oferta-row p { font-size: 14px; color: var(--text2); line-height: 1.5; }
+  .oferta-row strong { color: var(--text); font-weight: 500; }
+  .price-block { text-align: center; padding: 28px; background: var(--bg3); border-radius: var(--radius); margin: 28px 0; }
+  .price-block .de { font-size: 14px; color: var(--text3); text-decoration: line-through; margin-bottom: 4px; }
+  .price-block .por { font-size: 13px; color: var(--text2); margin-bottom: 4px; }
+  .price-block .valor { font-family: var(--display); font-weight: 800; font-size: 52px; color: var(--teal); letter-spacing: -.03em; line-height: 1; }
+  .price-block .parcela { font-size: 13px; color: var(--text3); margin-top: 8px; }
+  .garantia-row {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(0,201,160,0.06); border: 1px solid rgba(0,201,160,0.15);
+    border-radius: var(--radius-sm); padding: 14px 18px; margin: 20px 0;
+  }
+  .garantia-icon { font-size: 28px; flex-shrink: 0; }
+  .garantia-row p { font-size: 14px; color: var(--text2); line-height: 1.55; }
+  .garantia-row strong { color: var(--text); }
+  .btn-full {
+    display: block; width: 100%; text-align: center;
+    background: var(--teal); color: #0B0D11;
+    font-family: var(--body); font-weight: 700; font-size: 17px;
+    padding: 18px; border-radius: var(--radius-sm);
+    text-decoration: none; transition: opacity .2s, transform .15s;
+  }
+  .btn-full:hover { opacity: .9; transform: translateY(-1px); }
+  .btn-note { text-align: center; font-size: 13px; color: var(--text3); margin-top: 10px; }
+
+  /* ── CTA FINAL ── */
+  .cta-final { text-align: center; padding: 80px 24px; }
+  .cta-final h2 { margin-bottom: 16px; }
+  .cta-final p { font-size: 17px; color: var(--text2); max-width: 480px; margin: 0 auto 36px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 24px; text-align: center;
+    font-size: 13px; color: var(--text3);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .nav-links a:not(:last-child) { display: none; }
+    .diag-grid, .bonus-grid, .depo-grid, .dif-grid { grid-template-columns: 1fr; }
+    .sobre-card { flex-direction: column; align-items: center; text-align: center; }
+    .method-strip { flex-wrap: wrap; gap: 8px; }
+    .proof-bar .inner { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">HZCASH 1.0</span>
+  <div class="nav-links">
+    <a href="#metodo">O método</a>
+    <a href="#depoimentos">Resultados</a>
+    <a href="#oferta">Preço</a>
+    <a href="#oferta" class="nav-cta">Quero começar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap-sm">
+    <div class="eyebrow">Método HZCASH 1.0</div>
+    <h1>Transforme o que você já<br>sabe fazer em <em>uma primeira<br>venda real</em></h1>
+    <p class="hero-sub">Um método prático para pessoas comuns que querem construir algo próprio — sem precisar de investimento, seguidores ou ideia genial.</p>
+    <ul class="hero-bullets">
+      <li>Descubra o que você já sabe fazer que tem valor de mercado</li>
+      <li>Transforme em uma oferta simples e encontre os primeiros clientes</li>
+      <li>Faça sua primeira venda antes de gastar um centavo</li>
+    </ul>
+    <a href="#oferta" class="btn-primary">Quero fazer minha primeira venda</a>
+    <p class="hero-note">Garantia de [X] dias — sem risco</p>
+
+    <div class="method-strip">
+      <div class="method-step"><div class="ms-label">começa com</div><div class="ms-word">Habilidade</div></div>
+      <div class="method-arrow">→</div>
+      <div class="method-step"><div class="ms-label">vira um</div><div class="ms-word">Produto</div></div>
+      <div class="method-arrow">→</div>
+      <div class="method-step"><div class="ms-label">encontra o</div><div class="ms-word">Cliente</div></div>
+      <div class="method-arrow">→</div>
+      <div class="method-step"><div class="ms-label">resulta na</div><div class="ms-word">1ª Venda</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROVA SOCIAL BAR -->
+<div class="proof-bar">
+  <div class="inner">
+    <div class="proof-stat"><div class="num">[X]+</div><div class="lbl">alunos ativos</div></div>
+    <div class="proof-stat"><div class="num">[X]+</div><div class="lbl">primeiras vendas realizadas</div></div>
+    <div class="proof-stat"><div class="num">[X] dias</div><div class="lbl">tempo médio até a 1ª venda</div></div>
+    <div class="proof-stat"><div class="num">[X]%</div><div class="lbl">dos alunos sem experiência prévia</div></div>
+  </div>
+</div>
+
+<!-- DOR / IDENTIFICAÇÃO -->
+<section id="identificacao">
+  <div class="wrap-sm">
+    <div class="sec-tag">Você se reconhece aqui?</div>
+    <h2>Você quer empreender — mas toda hora <em>trava</em> no mesmo lugar</h2>
+    <div class="dor-grid">
+      <div class="dor-card">
+        <div class="dor-icon">✕</div>
+        <p>Você tem vontade de empreender há meses — mas toda vez que vai começar, trava na dúvida de <strong>"o que eu tenho para vender?"</strong></p>
+      </div>
+      <div class="dor-card">
+        <div class="dor-icon">✕</div>
+        <p>Você salva posts, assiste vídeos, pesquisa negócios… mas continua no mesmo lugar, <strong>sem ter transformado nada em renda real.</strong></p>
+      </div>
+      <div class="dor-card">
+        <div class="dor-icon">✕</div>
+        <p>Você sente que empreender é para pessoas com "algo especial" — e que <strong>o que você sabe fazer não tem valor suficiente</strong> para cobrar.</p>
+      </div>
+    </div>
+    <div class="acolhimento">
+      <strong>Se você chegou até aqui, é porque se reconheceu em alguma parte disso.</strong><br>
+      E se foi assim — você está no lugar certo. Porque o problema não é o que você pensa.
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section>
+  <div class="wrap-sm">
+    <div class="sec-tag">O diagnóstico real</div>
+    <h2>O problema <em>não é</em> falta de habilidade</h2>
+    <p class="lead">A maioria das pessoas que quer empreender não está travada por falta de capacidade. Está travada porque nunca ninguém mostrou um caminho organizado de onde começar.</p>
+    <div class="diag-grid">
+      <div class="diag-card bad">
+        <div class="diag-label">❌ O que você acha que é</div>
+        <p>"Não tenho nada especial para vender. Minha habilidade é comum demais."</p>
+      </div>
+      <div class="diag-card good">
+        <div class="diag-label">✓ O que realmente é</div>
+        <p>Você ainda não olhou para o que já existe em você com os olhos certos. O que é fácil pra você é difícil pra muita gente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section id="metodo">
+  <div class="wrap">
+    <div class="wrap-sm" style="padding:0">
+      <div class="sec-tag">O método</div>
+      <h2>O que você vai aprender — e <em>fazer</em></h2>
+      <p class="lead">Cada etapa é uma ação prática, não um conceito para estudar.</p>
+    </div>
+    <div class="steps">
+      <div class="step-row">
+        <div class="step-n">1</div>
+        <div>
+          <h3>Descobrir o que você já sabe fazer que tem valor</h3>
+          <p>Por que você nunca enxergou isso antes — e como mudar essa perspectiva hoje. O que é fácil pra você é difícil pra muita gente.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">2</div>
+        <div>
+          <h3>Transformar sua habilidade em uma oferta simples</h3>
+          <p>A diferença entre "eu faço bolo" e uma oferta que as pessoas realmente compram. Você não vende um produto — vende o que ele resolve.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">3</div>
+        <div>
+          <h3>Validar antes de gastar qualquer dinheiro</h3>
+          <p>Como testar sua ideia com conversas reais antes de criar qualquer produto. Você só constrói depois de ter interesse confirmado.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">4</div>
+        <div>
+          <h3>Encontrar os primeiros clientes sem precisar de seguidores</h3>
+          <p>Onde estão as pessoas que vão pagar pelo que você oferece — hoje, no seu entorno. Sua primeira venda não virá de estranhos.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">5</div>
+        <div>
+          <h3>Fazer a primeira venda — e provar para si mesma que é possível</h3>
+          <p>O momento que muda o que você acredita sobre si mesma. Não é só a conta que muda — é o que você passa a acreditar que consegue.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section>
+  <div class="wrap">
+    <div class="wrap-sm" style="padding:0">
+      <div class="sec-tag">Bônus inclusos</div>
+      <h2>Tudo que você precisa para <em>agir agora</em></h2>
+      <p class="lead">Materiais práticos criados para remover cada obstáculo que aparece entre a vontade e a primeira venda.</p>
+    </div>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 1</div>
+        <div class="bonus-icon">🗺️</div>
+        <h3>Mapa das Habilidades Escondidas</h3>
+        <p>Planilha guiada para descobrir em 20 minutos o que você já sabe fazer que tem valor de mercado — e que você nunca havia considerado vender.</p>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 2</div>
+        <div class="bonus-icon">💬</div>
+        <h3>Scripts de Primeira Abordagem</h3>
+        <p>Mensagens prontas para WhatsApp e Instagram para falar com os primeiros clientes sem parecer vendedora e sem ter vergonha de cobrar.</p>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 3</div>
+        <div class="bonus-icon">📱</div>
+        <h3>Como Divulgar Sem Ter Seguidores</h3>
+        <p>Guia com plano de 7 dias para encontrar os primeiros clientes usando apenas o que você já tem — sem precisar de perfil profissional.</p>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 4</div>
+        <div class="bonus-icon">💰</div>
+        <h3>Calculadora de Precificação Sem Medo</h3>
+        <p>Planilha que calcula seus 3 preços automaticamente — mínimo, ideal e premium — com base nos seus custos e no que você quer ganhar por hora.</p>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 5</div>
+        <div class="bonus-icon">📔</div>
+        <h3>Diário da Primeira Venda</h3>
+        <p>30 dias de acompanhamento com uma pergunta diária para manter o foco, registrar o progresso e não desistir no meio do caminho.</p>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 6</div>
+        <div class="bonus-icon">📚</div>
+        <h3>Biblioteca de Ofertas por Habilidade</h3>
+        <p>40+ exemplos reais de ofertas organizadas por tipo de habilidade. Você lê e pensa: "é exatamente isso que eu posso fazer."</p>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 7</div>
+        <div class="bonus-icon">🗣️</div>
+        <h3>Template de Conversa de Validação</h3>
+        <p>As 5 perguntas certas para fazer a um possível cliente antes de criar qualquer produto — e sair da conversa com um pré-pedido.</p>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus 8</div>
+        <div class="bonus-icon">📸</div>
+        <h3>Kit Foto e Texto para o 1º Post</h3>
+        <p>Como fotografar seu produto com celular e 5 modelos de legenda prontos para anunciar o que você vende pela primeira vez.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="wrap">
+    <div class="wrap-sm" style="padding:0">
+      <div class="sec-tag">Resultados reais</div>
+      <h2>Pessoas comuns que <em>deram o primeiro passo</em></h2>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <blockquote>"Eu achava que não tinha nada especial para vender. Em 9 dias fiz minha primeira venda de R$120 fazendo algo que sempre fiz de graça para as amigas."</blockquote>
+        <div class="depo-author">
+          <div class="depo-avatar">JS</div>
+          <div><div class="depo-name">[Nome da aluna]</div><div class="depo-role">36 anos · fazia doces em casa</div></div>
+        </div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <blockquote>"O que me travava era não saber por onde começar. O método me deu um caminho claro — e eu segui. Minha primeira venda foi na semana 2."</blockquote>
+        <div class="depo-author">
+          <div class="depo-avatar">MC</div>
+          <div><div class="depo-name">[Nome da aluna]</div><div class="depo-role">41 anos · organizadora de festas</div></div>
+        </div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <blockquote>"Nunca pensei que cobrar por algo que faço naturalmente fosse possível. O método me mostrou como — e na primeira semana já tinha minha primeira cliente paga."</blockquote>
+        <div class="depo-author">
+          <div class="depo-avatar">PL</div>
+          <div><div class="depo-name">[Nome da aluna]</div><div class="depo-role">29 anos · costureira</div></div>
+        </div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <blockquote>"Trabalho CLT e tenho dois filhos. Achei que não teria tempo. Mas o método é feito para quem tem pouco tempo — e mesmo assim funcionou pra mim."</blockquote>
+        <div class="depo-author">
+          <div class="depo-avatar">RC</div>
+          <div><div class="depo-name">[Nome da aluna]</div><div class="depo-role">38 anos · emprego CLT + mãe</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section>
+  <div class="wrap-sm">
+    <div class="sec-tag">Por que é diferente</div>
+    <h2>O que o HZCASH <em>não é</em> — e o que é</h2>
+    <div class="dif-grid">
+      <div class="dif-item bad"><div class="dif-icon">✕</div><p>Não é mais um curso de marketing cheio de teoria que você nunca aplica</p></div>
+      <div class="dif-item good"><div class="dif-icon">✓</div><p>Começa de onde você está — com o que você já sabe fazer hoje</p></div>
+      <div class="dif-item bad"><div class="dif-icon">✕</div><p>Não exige criar redes sociais profissionais antes de vender</p></div>
+      <div class="dif-item good"><div class="dif-icon">✓</div><p>Cada etapa é uma ação prática — não um conceito para estudar</p></div>
+      <div class="dif-item bad"><div class="dif-icon">✕</div><p>Não pede nenhum investimento antes de você ganhar o primeiro real</p></div>
+      <div class="dif-item good"><div class="dif-icon">✓</div><p>O objetivo é claro e simples: uma primeira venda real, não uma empresa</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section>
+  <div class="wrap-sm">
+    <div class="sec-tag">Quem criou</div>
+    <h2>Sobre <em>o criador</em> do método</h2>
+    <div class="sobre-card">
+      <div class="sobre-avatar">[I]</div>
+      <div>
+        <h3>[Seu Nome]</h3>
+        <div class="role">[Sua linha de autoridade — ex: empreendedor que saiu do CLT pelo método]</div>
+        <p>[2-3 parágrafos curtos. Foque em: por que você criou este método, o que você viveu que te dá autoridade para ensinar isso, e como o método nasceu da experiência real — não da teoria. Tom: conversa, não currículo.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap-sm">
+    <div class="sec-tag">Perguntas frequentes</div>
+    <h2>Suas dúvidas, <em>respondidas</em></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>"E se eu não souber o que vender?"</h3>
+        <p>É exatamente para isso que o método começa. A etapa 1 inteira é dedicada a descobrir o que você já sabe fazer — e por que você nunca havia enxergado o valor nisso. Você sai da etapa 1 sabendo o que vai oferecer.</p>
+      </div>
+      <div class="faq-item">
+        <h3>"Não tenho tempo — trabalho e tenho filho."</h3>
+        <p>O método foi criado para quem tem janelas de 30 a 60 minutos. Você não precisa de horas livres — precisa de consistência em pouco tempo. A maioria das alunas com filhos e emprego CLT fez a primeira venda em menos de 2 semanas.</p>
+      </div>
+      <div class="faq-item">
+        <h3>"Já tentei empreender antes e não deu certo."</h3>
+        <p>O que costuma falhar não é a capacidade — é o caminho. Tentar sem um método organizado é diferente de seguir um processo que já funcionou para outras pessoas em situação parecida com a sua.</p>
+      </div>
+      <div class="faq-item">
+        <h3>"Tenho medo de investir e perder dinheiro."</h3>
+        <p>O método ensina a validar antes de gastar qualquer coisa. Você só cria o produto depois de ter interesse confirmado de alguém que pagaria por ele. E tem garantia de [X] dias — se não funcionar para você, devolvemos tudo.</p>
+      </div>
+      <div class="faq-item">
+        <h3>"O mercado não está saturado demais?"</h3>
+        <p>Saturado de quem tenta vender para todo mundo ao mesmo tempo. O que não está saturado é você, com sua habilidade específica, para as pessoas certas ao seu redor. Alguém próximo a você precisa do que você sabe fazer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta">
+  <div class="wrap-sm">
+    <div class="sec-tag">Sua decisão</div>
+    <div class="oferta-box">
+      <h2>HZCASH 1.0<br><em>Do Zero à Primeira Venda</em></h2>
+      <p class="lead" style="margin-bottom:0">Tudo que você precisa para descobrir o que vender e fazer sua primeira venda real — com um método que já funcionou para centenas de pessoas em situação parecida com a sua.</p>
+      <div class="oferta-includes">
+        <div class="oferta-row"><div class="oferta-check">✓</div><p><strong>Método completo</strong> — Habilidade → Produto → Cliente → Primeira Venda</p></div>
+        <div class="oferta-row"><div class="oferta-check">✓</div><p><strong>Bônus 1:</strong> Mapa das Habilidades Escondidas (planilha)</p></div>
+        <div class="oferta-row"><div class="oferta-check">✓</div><p><strong>Bônus 2:</strong> Scripts de Primeira Abordagem (WhatsApp + Instagram)</p></div>
+        <div class="oferta-row"><div class="oferta-check">✓</div><p><strong>Bônus 3:</strong> Como Divulgar Sem Ter Seguidores (guia + plano 7 dias)</p></div>
+        <div class="oferta-row"><div class="oferta-check">✓</div><p><strong>Bônus 4:</strong> Calculadora de Precificação Sem Medo (planilha)</p></div>
+        <div class="oferta-row"><div class="oferta-check">✓</div><p><strong>Bônus 5:</strong> Diário da Primeira Venda (30 dias)</p></div>
+        <div class="oferta-row"><div class="oferta-check">✓</div><p><strong>Bônus 6:</strong> Biblioteca de Ofertas por Habilidade (40+ exemplos)</p></div>
+        <div class="oferta-row"><div class="oferta-check">✓</div><p><strong>Bônus 7:</strong> Template de Conversa de Validação</p></div>
+        <div class="oferta-row"><div class="oferta-check">✓</div><p><strong>Bônus 8:</strong> Kit Foto e Texto para o 1º Post</p></div>
+      </div>
+      <div class="price-block">
+        <div class="de">De R$ [PREÇO ORIGINAL]</div>
+        <div class="por">por apenas</div>
+        <div class="valor">R$[PREÇO]</div>
+        <div class="parcela">ou [X]x de R$ [PARCELA] sem juros</div>
+      </div>
+      <div class="garantia-row">
+        <div class="garantia-icon">🛡️</div>
+        <p><strong>Garantia de [X] dias.</strong> Se em [X] dias você seguir o método e sentir que não valeu o investimento, devolvemos 100% sem burocracia. Não porque queremos que você saia — mas porque queremos que você entre sem medo.</p>
+      </div>
+      <a href="#" class="btn-full">Quero começar agora — acesso imediato</a>
+      <p class="btn-note">Pagamento seguro · Acesso imediato · Garantia de [X] dias</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-final">
+  <div class="wrap-sm">
+    <div class="sec-tag">Última chance</div>
+    <h2>Você já ficou esperando o momento certo <em>tempo suficiente</em></h2>
+    <p>A habilidade já está em você. O que faltava era um caminho organizado para transformá-la em uma venda real. Esse é o caminho.</p>
+    <a href="#oferta" class="btn-primary">Começar agora</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© [Ano] HZCASH 1.0 · Todos os direitos reservados</p>
+  <p style="margin-top:6px"><a href="#" style="color:var(--text3);text-decoration:none">Política de privacidade</a> · <a href="#" style="color:var(--text3);text-decoration:none">Termos de uso</a></p>
+</footer>
+
+</body>
+</html>
